@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ТВОЙ ПРОЕКТ | ИМСИТ | Чёрно-синяя магия</title>
+    <!-- Шрифты и иконки -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS анимации -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #030712, #000000);
+            font-family: 'Inter', sans-serif;
+            color: #eef2ff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ---------- УЛУЧШЕННЫЕ КОМЕТЫ С РАЗНЫМИ ТРАЕКТОРИЯМИ ---------- */
+        .comet-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .comet {
+            position: absolute;
+            background: linear-gradient(90deg, rgba(100, 200, 255, 0.95), rgba(30, 100, 220, 0.5), rgba(0, 0, 0, 0));
+            border-radius: 50%;
+            filter: blur(3px);
+            opacity: 0;
+            box-shadow: 0 0 20px rgba(0, 160, 255, 0.8);
+            animation: flyCometDynamic linear infinite;
+        }
+
+        @keyframes flyCometDynamic {
+            0% {
+                transform: translateX(-20vw) translateY(-10vh) rotate(10deg);
+                opacity: 0.9;
+            }
+
+            20% {
+                opacity: 1;
+                transform: translateX(-5vw) translateY(5vh) rotate(15deg);
+            }
+
+            80% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateX(130vw) translateY(80vh) rotate(30deg);
+                opacity: 0;
+            }
+        }
+
+        /* Звёздная пыль */
+        .star-dust {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+        }
+
+        .main-wrapper {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 1.8rem 4rem;
+        }
+
+        /* ---------- ТАБЫ С КРАСИВОЙ АНИМАЦИЕЙ ---------- */
+        .tabs-container {
+            background: rgba(3, 7, 22, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 4rem;
+            padding: 0.8rem 1.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.6);
+            animation: glowPulse 3s infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 15px 35px -12px rgba(59, 130, 246, 0.3);
+                border-color: rgba(59, 130, 246, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 15px 45px -5px rgba(59, 130, 246, 0.6);
+                border-color: rgba(59, 130, 246, 0.8);
+            }
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            background: rgba(15, 25, 50, 0.6);
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #c3ddff;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6, #60a5fa);
+            z-index: -1;
+            transition: width 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            border-radius: 3rem;
+        }
+
+        .tab-btn:hover::before {
+            width: 100%;
+        }
+
+        .tab-btn:hover {
+            color: white;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px -8px #1e3a8a;
+        }
+
+        .tab-btn:active {
+            transform: scale(0.97);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: white;
+            box-shadow: 0 10px 25px -5px #0f2c66;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: btnActivePop 0.4s ease;
+        }
+
+        @keyframes btnActivePop {
+            0% {
+                transform: scale(0.95);
+            }
+
+            80% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeSlideScale 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+        }
+
+        .tab-panel.active-panel {
+            display: block;
+        }
+
+        @keyframes fadeSlideScale {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Стеклянные карточки */
+        .glass-card {
+            background: rgba(5, 10, 25, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            transition: all 0.4s;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .glass-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.3);
+            transform: translateY(-8px);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #3b82f6;
+            padding-left: 1.2rem;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #fff, #60a5fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Таблица цен */
+        .price-card {
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 50px -15px #0b1e3e;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .price-table th,
+        .price-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid rgba(30, 58, 100, 0.6);
+        }
+
+        .price-table th {
+            background: rgba(0, 20, 50, 0.8);
+            font-size: 1.1rem;
+        }
+
+        .price-table tr {
+            transition: all 0.3s;
+        }
+
+        .price-table tr:hover {
+            background: rgba(59, 130, 246, 0.1);
+            transform: scale(1.01);
+        }
+
+        .express-row {
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(0, 0, 0, 0.3));
+            border-left: 4px solid #facc15;
+        }
+
+        .special-row td:last-child {
+            color: #facc15;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: rgba(2, 8, 20, 0.7);
+            backdrop-filter: blur(5px);
+            flex: 1;
+            min-width: 180px;
+            padding: 1.8rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            background: rgba(20, 50, 100, 0.8);
+            box-shadow: 0 20px 30px -10px #0a2351;
+        }
+
+        .feature-card i {
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover i {
+            transform: scale(1.2);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #60a5fa, #a855f7);
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-radius: 10px;
+        }
+
+        .toast-notify {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0a1128;
+            backdrop-filter: blur(16px);
+            padding: 14px 28px;
+            border-radius: 60px;
+            border-left: 5px solid #3b82f6;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            transform: translateX(500px);
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 10px 25px black;
+            font-size: 0.95rem;
+        }
+
+        .toast-notify.show {
+            transform: translateX(0);
+        }
+
+        .telegram-btn {
+            background: #1d4ed8;
+            padding: 12px 28px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .telegram-btn:hover {
+            background: #3b82f6;
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 30px -8px #1e3a8a;
+        }
+
+        .calculator-new {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(16px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #2b4c8a;
+        }
+
+        .service-check {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: rgba(15, 30, 60, 0.6);
+            margin: 0.8rem 0;
+            border-radius: 1.2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .service-check:hover {
+            background: rgba(30, 70, 130, 0.8);
+            transform: translateX(8px);
+            border-color: #3b82f6;
+        }
+
+        .calc-result {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 1rem 0;
+        }
+
+        .sbp-payment {
+            background: linear-gradient(135deg, #0f2c4e, #051a30);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .sbp-payment:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px -5px #0f2c4e;
+        }
+
+        .typing-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-right: 3px solid #3b82f6;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3s steps(50, end) forwards, blinkCursor 0.75s infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blinkCursor {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .typing-text {
+                font-size: 0.9rem;
+                white-space: normal;
+                border-right: none;
+                animation: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="comet-field" id="cometField"></div>
+    <div class="star-dust" id="starDust"></div>
+    <div id="toastMsg" class="toast-notify">✨ Добро пожаловать!</div>
+
+    <div class="main-wrapper">
+        <div class="tabs-container" data-aos="fade-down">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tab1"><i class="fas fa-home"></i> Главная</button>
+                <button class="tab-btn" data-tab="tab2"><i class="fas fa-tags"></i> Услуги и цены</button>
+                <button class="tab-btn" data-tab="tab3"><i class="fab fa-telegram"></i> Контакты / FAQ</button>
+                <button class="tab-btn" data-tab="tab4"><i class="fas fa-chart-line"></i> О нас</button>
+                <button class="tab-btn" data-tab="tab5"><i class="fas fa-calculator"></i> Калькулятор</button>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 1: ГЛАВНАЯ (исправлена пустота) -->
+        <div id="tab1" class="tab-panel active-panel">
+            <div class="glass-card" data-aos="fade-up">
+                <h2 style="font-size: 2.2rem;"><i class="fas fa-rocket" style="color:#3b82f6;"></i> Твой проект — твой
+                    триумф в ИМСИТ!</h2>
+                <div class="typing-text" style="margin: 25px 0;">✨ Уникальность 85-100% | Срок 3-6 дней | Экспресс за 1
+                    день | Оплата по СБП</div>
+                <p style="font-size: 1.05rem; line-height: 1.6;">Студенты колледжа ИМСИТ, добро пожаловать в экосистему
+                    "ТВОЙ ПРОЕКТ". <strong>Более 450 студентов</strong> уже получили оценку «отлично». Мы создаём
+                    индивидуальные проекты, презентации и речи, которые работают. <strong>Срок выполнения: от 3 до 6
+                        дней</strong> (стандарт) или экспресс за 1 день.</p>
+                <div class="progress-bar mt-3">
+                    <div class="progress-fill" style="width: 98%;"></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#3b82f6;"></i> 98% клиентов рекомендуют нас друзьям | <i
+                        class="fas fa-star" style="color:#facc15;"></i> 4.98 ★ на основе 340+ отзывов</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 25px;">
+                    <a href="https://t.me/MyBotN1koss_bot" target="_blank" class="telegram-btn"><i
+                            class="fab fa-telegram"></i> Связаться с ботом</a>
+                    <a href="#tab5" class="telegram-btn" style="background:#0f5c3f;" id="gotoCalc"><i
+                            class="fas fa-calculator"></i> Рассчитать стоимость</a>
+                </div>
+            </div>
+            <div class="feature-grid" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card"><i class="fas fa-calendar-week fa-2x"></i>
+                    <h3>3-6 дней</h3>
+                    <p>Стандартный срок выполнения с гарантией</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-bolt fa-2x"></i>
+                    <h3>Экспресс 1 день</h3>
+                    <p>Срочный проект под ключ за 24 часа</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-hand-holding-usd fa-2x"></i>
+                    <h3>Оплата по СБП</h3>
+                    <p>Быстро, безопасно, без комиссии</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: УСЛУГИ И ЦЕНЫ -->
+        <div id="tab2" class="tab-panel">
+            <div class="section-title" data-aos="fade-right"><i class="fas fa-tag"></i> Прайс-лист 2025</div>
+            <div class="price-card" data-aos="flip-up">
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Услуга</th>
+                            <th>Описание</th>
+                            <th>Цена</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="fas fa-file-alt"></i> Индивидуальный проект</td>
+                            <td>Полный цикл: тема, структура, уникальность 85%+, ГОСТ</td>
+                            <td>1 200 ₽</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-chalkboard-user"></i> Презентация</td>
+                            <td>Современный дизайн, анимация, инфографика, 10+ слайдов</td>
+                            <td>200 ₽</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-microphone-alt"></i> Речь для защиты</td>
+                            <td>Готовая речь, вопросы-ответы, тайминг, шпаргалки</td>
+                            <td>150 ₽</td>
+                        </tr>
+                        <tr class="express-row">
+                            <td><i class="fas fa-bolt"></i> ⚡ ЭКСПРЕСС (1 день)</td>
+                            <td>Проект + презентация + речь за 24 часа</td>
+                            <td><strong>1 600 ₽</strong></td>
+                        </tr>
+                        <tr class="special-row">
+                            <td><i class="fas fa-gem"></i> Всё вместе (3-6 дней)</td>
+                            <td>Проект + презентация + речь + бонус: чек-лист защиты</td>
+                            <td><strong>1 399 ₽</strong> (экономия 151₽)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="price-note"
+                    style="padding: 1rem; background:#0a1022; display:flex; justify-content:space-between; flex-wrap:wrap;">
+                    <span><i class="fas fa-clock"></i> Стандарт: 3-6 дней | Экспресс: 1 день</span>
+                    <span><i class="fas fa-mobile-alt"></i> Оплата только по СБП</span>
+                </div>
+            </div>
+            <!-- Переход на Telegram канал -->
+            <div style="margin-top: 2rem; text-align: center;" data-aos="zoom-in">
+                <a href="https://t.me/MyBotN1koss_bot" target="_blank"
+                    style="background: linear-gradient(135deg, #1e3a8a, #2563eb); display:inline-flex; gap:12px; padding:14px 32px; border-radius:60px; text-decoration:none; color:white; font-weight:700; transition:0.3s;">
+                    <i class="fab fa-telegram-plane"></i> Перейти в Telegram-канал
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <p style="margin-top: 10px; opacity:0.8;">Подписывайся — акции, примеры работ, полезные советы</p>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 3: КОНТАКТЫ / FAQ -->
+        <div id="tab3" class="tab-panel">
+            <div class="glass-card" style="text-align:center;" data-aos="fade-up">
+                <i class="fab fa-telegram-plane fa-4x" style="color:#3b82f6;"></i>
+                <h2 style="margin: 15px 0;">Связь с нами 24/7</h2>
+                <a href="https://t.me/MyBotN1koss_bot" target="_blank" class="telegram-btn"><i
+                        class="fab fa-telegram"></i> @MyBotN1koss_bot</a>
+                <p style="margin-top: 20px;">Ответим на все вопросы, сделаем расчет, согласуем детали за 5 минут.</p>
+            </div>
+            <div class="section-title" data-aos="fade-right"><i class="fas fa-question-circle"></i> Часто задаваемые
+                вопросы</div>
+            <div class="feature-grid" style="flex-direction:column;">
+                <div class="glass-card" data-aos="fade-left"><strong><i class="fas fa-user-check"></i> Кто делает
+                        проект?</strong><br>Команда NUCLEUS и N1koss — профессионалы, знающие требования ИМСИТ на 100%.
+                </div>
+                <div class="glass-card" data-aos="fade-left"><strong><i class="fas fa-clock"></i> Сколько дней делается
+                        проект?</strong><br>Стандартно от 3 до 6 дней. Доступен экспресс за 1 день (1600₽).</div>
+                <div class="glass-card" data-aos="fade-left"><strong><i class="fas fa-credit-card"></i> Как
+                        оплатить?</strong><br>Только оплата по СБП (Система быстрых платежей) — безопасно, мгновенно,
+                    без комиссии.</div>
+                <div class="glass-card" data-aos="fade-left"><strong><i class="fas fa-shield-alt"></i>
+                        Гарантии?</strong><br>100% возврат, если работа не будет принята. Бесплатные правки до защиты.
+                </div>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 4: О НАС -->
+        <div id="tab4" class="tab-panel">
+            <div class="section-title" data-aos="fade-right"><i class="fas fa-chart-line"></i> Наши достижения и
+                статистика</div>
+            <div class="feature-grid" data-aos="fade-up">
+                <div class="feature-card"><i class="fas fa-users fa-2x"></i>
+                    <h3>450+</h3>
+                    <p>студентов ИМСИТ сдали на 4 и 5</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-star fa-2x"></i>
+                    <h3>4.98 ★</h3>
+                    <p>средний рейтинг (340+ отзывов)</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-chart-simple fa-2x"></i>
+                    <h3>100%</h3>
+                    <p>гарантия прохождения защиты</p>
+                </div>
+            </div>
+            <div class="glass-card" data-aos="flip-up">
+                <h3><i class="fas fa-medal"></i> Почему выбирают "ТВОЙ ПРОЕКТ"?</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li>✅ Работа строго по методичке вашего преподавателя</li>
+                    <li>✅ Бесплатные правки до защиты (даже после сдачи)</li>
+                    <li>✅ Каждая работа проходит проверку на антиплагиат перед отправкой</li>
+                    <li>✅ Только оплата по СБП — честно и прозрачно</li>
+                    <li>✅ Авторское сопровождение: поможем с ответами на комиссии</li>
+                </ul>
+                <div class="progress-bar mt-3">
+                    <div class="progress-fill" style="width:100%"></div>
+                </div>
+                <p style="margin-top: 1rem;"><i class="fas fa-quote-left"></i> "Сделали проект за 4 дня, презентация
+                    просто бомба! Преподаватель сказал, что лучшая работа в группе. Спасибо команде!" — Дмитрий,
+                    ИМСИТ-22</p>
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 5: КАЛЬКУЛЯТОР (улучшенный) -->
+        <div id="tab5" class="tab-panel">
+            <div class="section-title" data-aos="fade-right"><i class="fas fa-calculator"></i> Рассчитай стоимость</div>
+            <div class="calculator-new" data-aos="zoom-in">
+                <div class="service-check" data-service="project">
+                    <span><i class="fas fa-file-alt"></i> Индивидуальный проект</span>
+                    <span>1 200 ₽</span>
+                </div>
+                <div class="service-check" data-service="pres">
+                    <span><i class="fas fa-chalkboard-user"></i> Презентация</span>
+                    <span>200 ₽</span>
+                </div>
+                <div class="service-check" data-service="speech">
+                    <span><i class="fas fa-microphone-alt"></i> Речь для защиты</span>
+                    <span>150 ₽</span>
+                </div>
+                <div class="service-check" data-service="express">
+                    <span><i class="fas fa-bolt"></i> ⚡ ЭКСПРЕСС (1 день, всё включено)</span>
+                    <span>1 600 ₽</span>
+                </div>
+                <div class="calc-result">Итого: <span id="calcTotal">0</span> ₽</div>
+                <div class="progress-bar">
+                    <div id="calcProgressFill" class="progress-fill"></div>
+                </div>
+                <div id="expressInfo" style="font-size:0.95rem; color:#facc15; margin: 10px 0;"></div>
+                <div class="sbp-payment">
+                    <i class="fas fa-qrcode" style="font-size:2rem;"></i>
+                    <h3 style="margin: 10px 0;">Оплата только по СБП</h3>
+                    <p>Безопасно, быстро, без скрытых комиссий. После расчёта нажмите кнопку и оплатите через ваш банк.
+                    </p>
+                    <button id="sbpPayBtn" class="telegram-btn" style="background:#0f5c3f; margin-top: 10px;"><i
+                            class="fas fa-arrow-right"></i> Оплатить по СБП</button>
+                </div>
+                <div style="margin-top:1rem; text-align:center;">
+                    <a href="https://t.me/MyBotN1koss_bot" target="_blank" class="telegram-btn"
+                        style="background:#1d4ed8;"><i class="fab fa-telegram"></i> Уточнить заказ в боте</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Инициализация AOS
+        AOS.init({ duration: 800, once: false, mirror: true });
+
+        // Генерация комет (разных размеров)
+        function generateComets() {
+            const container = document.getElementById('cometField');
+            for (let i = 0; i < 65; i++) {
+                const comet = document.createElement('div');
+                comet.classList.add('comet');
+                const w = 2 + Math.random() * 20;
+                const h = 1 + Math.random() * 6;
+                comet.style.width = w + 'px';
+                comet.style.height = h + 'px';
+                comet.style.animationDuration = 3 + Math.random() * 22 + 's';
+                comet.style.animationDelay = Math.random() * 18 + 's';
+                comet.style.top = Math.random() * 100 + '%';
+                comet.style.left = -10 + 'vw';
+                comet.style.opacity = 0.3 + Math.random() * 0.7;
+                comet.style.filter = `blur(${Math.random() * 4}px)`;
+                container.appendChild(comet);
+            }
+        }
+        generateComets();
+
+        // Звёздная пыль
+        function generateStars() {
+            const starContainer = document.getElementById('starDust');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = 2 + Math.random() * 4 + 's';
+                starContainer.appendChild(star);
+            }
+        }
+        generateStars();
+
+        // Тосты
+        function showToast(message, bgColor = '#0a1128') {
+            const toast = document.getElementById('toastMsg');
+            toast.innerText = message;
+            toast.style.background = bgColor;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        // Табы с улучшенной анимацией
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const panels = document.querySelectorAll('.tab-panel');
+        function switchTab(tabId) {
+            panels.forEach(panel => panel.classList.remove('active-panel'));
+            document.getElementById(tabId).classList.add('active-panel');
+            tabBtns.forEach(btn => {
+                if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            showToast(`📁 Раздел: ${document.querySelector('.tab-btn.active')?.innerText.trim() || ''}`, '#1e3a8a');
+        }
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const tabId = btn.getAttribute('data-tab');
+                if (tabId) switchTab(tabId);
+                // Ripple эффект
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.6)';
+                ripple.style.width = '40px';
+                ripple.style.height = '40px';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.transition = 'transform 0.5s';
+                const rect = btn.getBoundingClientRect();
+                ripple.style.left = (e.clientX - rect.left - 20) + 'px';
+                ripple.style.top = (e.clientY - rect.top - 20) + 'px';
+                btn.style.position = 'relative';
+                btn.style.overflow = 'hidden';
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.style.transform = 'scale(10)', 20);
+                setTimeout(() => ripple.remove(), 500);
+            });
+        });
+
+        // Калькулятор
+        let selected = { project: false, pres: false, speech: false, express: false };
+        function updateCalculator() {
+            let sum = 0;
+            if (selected.express) {
+                sum = 1600;
+                document.getElementById('expressInfo').innerHTML = '⚡ Выбран экспресс-пакет (1 день, всё включено). Остальные опции не нужны.';
+            } else {
+                document.getElementById('expressInfo').innerHTML = '';
+                if (selected.project) sum += 1200;
+                if (selected.pres) sum += 200;
+                if (selected.speech) sum += 150;
+                if (selected.project && selected.pres && selected.speech) {
+                    sum = 1399;
+                    document.getElementById('expressInfo').innerHTML = '🎉 Супер-скидка! Проект+презентация+речь = 1399₽ (экономия 151₽)';
+                }
+            }
+            document.getElementById('calcTotal').innerText = sum;
+            const maxPrice = 1600;
+            const percent = (sum / maxPrice) * 100;
+            document.getElementById('calcProgressFill').style.width = Math.min(percent, 100) + '%';
+            return sum;
+        }
+
+        function resetSelection(except = null) {
+            selected = { project: false, pres: false, speech: false, express: false };
+            document.querySelectorAll('.service-check').forEach(el => {
+                el.style.background = 'rgba(15, 30, 60, 0.6)';
+            });
+            if (except) {
+                selected[except] = true;
+                const target = Array.from(document.querySelectorAll('.service-check')).find(el => el.getAttribute('data-service') === except);
+                if (target) target.style.background = 'rgba(59,130,246,0.4)';
+            }
+            updateCalculator();
+        }
+
+        document.querySelectorAll('.service-check').forEach(el => {
+            const service = el.getAttribute('data-service');
+            el.addEventListener('click', () => {
+                if (service === 'express') {
+                    resetSelection('express');
+                    showToast('⚡ Выбран экспресс-пакет за 1600₽ (готово за 1 день)', '#0f5c3f');
+                } else {
+                    if (selected.express) resetSelection();
+                    selected[service] = !selected[service];
+                    el.style.background = selected[service] ? 'rgba(59,130,246,0.5)' : 'rgba(15, 30, 60, 0.6)';
+                    updateCalculator();
+                    showToast(selected[service] ? '✅ Услуга добавлена' : '❌ Услуга убрана', '#1e3a8a');
+                }
+            });
+        });
+        resetSelection();
+
+        // Оплата по СБП
+        document.getElementById('sbpPayBtn').addEventListener('click', () => {
+            const total = document.getElementById('calcTotal').innerText;
+            if (total == '0' || total == 0) {
+                showToast('⚠️ Сначала выберите услуги для оплаты', '#8b5a2b');
+                return;
+            }
+            showToast('🔐 Генерация ссылки СБП...', '#0f5c3f');
+            setTimeout(() => {
+                window.open(`https://t.me/MyBotN1koss_bot?text=Заявка на оплату ${total} рублей по СБП.`, '_blank');
+                showToast(`💰 Переход в Telegram для оплаты ${total}₽ по СБП`, '#0f5c3f');
+            }, 800);
+        });
+
+        // Кнопка перехода к калькулятору
+        const gotoCalc = document.getElementById('gotoCalc');
+        if (gotoCalc) {
+            gotoCalc.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab('tab5');
+                showToast('📊 Открыт калькулятор стоимости', '#2563eb');
+            });
+        }
+
+        // Анимация прогресс-баров при скролле
+        const progressBars = document.querySelectorAll('.progress-fill');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.style.width;
+                    if (width && width !== '0%') {
+                        entry.target.style.transition = 'width 1.2s ease';
+                    }
+                }
+            });
+        }, { threshold: 0.3 });
+        progressBars.forEach(bar => observer.observe(bar));
+
+        showToast('🚀 ТВОЙ ПРОЕКТ | Сроки 3-6 дней | Экспресс за 1 день | Оплата по СБП', '#1e3a8a');
+    </script>
+</body>
+
+</html>
